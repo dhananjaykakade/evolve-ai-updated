@@ -1,11 +1,9 @@
-import bcrypt from 'bcrypt';
+import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import { PrismaClient } from '@prisma/client';
+import prisma from '../utils/prisma.js';
 import ResponseHandlerV2 from '../utils/ResponseHandlerV2.js';
 import { CacheService } from '../middleware/cacheMiddleware.js';
 import { logger } from '../utils/logger.js';
-
-const prisma = new PrismaClient();
 
 /**
  * Admin Controller V2 - Optimized with caching and improved error handling
@@ -18,7 +16,7 @@ class AdminControllerV2 {
     const startTime = Date.now();
 
     try {
-      const { name, email, password, role = 'admin' } = req.body;
+      const { name, instituteName, email, password } = req.body;
 
       // Check if admin exists (optimized query - only check existence)
       const existingAdmin = await prisma.admin.findUnique({
@@ -42,15 +40,15 @@ class AdminControllerV2 {
       const admin = await prisma.admin.create({
         data: {
           name,
+          instituteName,
           email,
-          password: hashedPassword,
-          role
+          password: hashedPassword
         },
         select: {
           id: true,
           name: true,
+          instituteName: true,
           email: true,
-          role: true,
           createdAt: true
         }
       });
@@ -91,9 +89,9 @@ class AdminControllerV2 {
         select: {
           id: true,
           name: true,
+          instituteName: true,
           email: true,
-          password: true,
-          role: true
+          password: true
         }
       });
 
@@ -123,7 +121,6 @@ class AdminControllerV2 {
         { 
           id: admin.id, 
           email: admin.email, 
-          role: admin.role,
           type: 'admin'
         },
         process.env.JWT_SECRET,
@@ -134,8 +131,8 @@ class AdminControllerV2 {
       const adminData = {
         id: admin.id,
         name: admin.name,
-        email: admin.email,
-        role: admin.role
+        instituteName: admin.instituteName,
+        email: admin.email
       };
 
       await CacheService.set(`admin:${admin.id}`, adminData, 3600); // Cache for 1 hour
@@ -185,8 +182,8 @@ class AdminControllerV2 {
           select: {
             id: true,
             name: true,
+            instituteName: true,
             email: true,
-            role: true,
             createdAt: true,
             updatedAt: true
           }
@@ -266,8 +263,8 @@ class AdminControllerV2 {
         select: {
           id: true,
           name: true,
+          instituteName: true,
           email: true,
-          role: true,
           updatedAt: true
         }
       });
@@ -324,8 +321,8 @@ class AdminControllerV2 {
           select: {
             id: true,
             name: true,
+            instituteName: true,
             email: true,
-            role: true,
             createdAt: true
           },
           orderBy: { [sortBy]: sortOrder },

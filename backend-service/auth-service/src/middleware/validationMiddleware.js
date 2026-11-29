@@ -40,13 +40,13 @@ export const validate = (schema, property = 'body') => {
 export const adminSchemas = {
   register: Joi.object({
     name: Joi.string().min(2).max(100).required().trim(),
+    instituteName: Joi.string().min(2).max(200).required().trim(),
     email: Joi.string().email().required().trim().lowercase(),
     password: Joi.string().min(8).max(128).required()
       .pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/)
       .messages({
         'string.pattern.base': 'Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character'
-      }),
-    role: Joi.string().valid('admin', 'superadmin').default('admin')
+      })
   }),
 
   login: Joi.object({
