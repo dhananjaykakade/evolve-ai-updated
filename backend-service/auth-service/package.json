@@ -5,6 +5,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
+    "test": "node --test \"test/*.test.js\"",
     "dev": "nodemon index.js",
     "seed": "node prisma/seed.js",
     "migrate": "prisma migrate deploy && prisma generate",
