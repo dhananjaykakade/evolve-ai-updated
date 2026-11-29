@@ -23,5 +23,6 @@ Configuration names observed in source and local configuration include `PORT`, `
 - Install workspace dependencies with `pnpm install --frozen-lockfile`.
 - Use `pnpm --filter <service> dev` for an individual configured service, or run `pnpm dev` within the chosen frontend. Review local environment files before starting any service. Root `pnpm dev` runs a port cleanup first and only starts a subset of apps and services.
 - Run `pnpm build` for the five workspace frontend build scripts and `pnpm test` for the auth and component suites.
+- Use `pnpm typecheck` and `pnpm lint` for the existing frontend diagnostics. Use `pnpm format` and `pnpm format:check` for the shared tooling files. `pnpm tooling:check` verifies that the app-local TypeScript and ESLint configs match the templates in `config/frontend`.
 - For Chromium tests, run `pnpm exec playwright install chromium --only-shell`, `pnpm --filter ./Evolve-main build`, then `pnpm test:browser`. Playwright serves the built app on `127.0.0.1:4173` and blocks external browser requests. CI installs Chromium and its OS dependencies before running the tests.
 - See [the baseline audit](docs/modernization/BASELINE_AUDIT.md) for verification limits and [progress](PROGRESS.md) for exact results.

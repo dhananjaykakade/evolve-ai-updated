@@ -29,6 +29,7 @@ jobs:
           cache: true
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm tooling:check
+      - run: pnpm format:check
       - run: pnpm test
       - run: pnpm test:coverage
       - run: pnpm build

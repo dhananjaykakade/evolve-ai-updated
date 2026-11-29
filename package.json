@@ -39,6 +39,8 @@
     "tooling:check": "node scripts/sync-frontend-config.mjs",
     "typecheck": "pnpm --filter \"./Evolve-*\" --no-bail exec tsc --noEmit -p tsconfig.app.json",
     "lint": "pnpm --filter \"./Evolve-*\" -r --no-bail run lint",
+    "format": "prettier --write config/frontend scripts/sync-frontend-config.mjs .prettierrc.json && pnpm tooling:sync",
+    "format:check": "prettier --check config/frontend scripts/sync-frontend-config.mjs .prettierrc.json",
     "test": "pnpm run test:unit && pnpm run test:integration && pnpm run test:component",
     "test:unit": "pnpm --filter auth-service test",
     "test:integration": "pnpm --filter auth-service test:integration",
@@ -70,6 +72,7 @@
     "@playwright/test": "1.65.1",
     "concurrently": "^9.1.2",
     "kill-port": "^2.0.1",
-    "nodemon": "^3.1.9"
+    "nodemon": "^3.1.9",
+    "prettier": "3.10.1"
   }
 }
