@@ -60,3 +60,7 @@ Use `PROJECT_CONTEXT.md` and the baseline audit before inspecting additional fil
 - P0-006.8 shares the feedback payload and submission types across the teacher card and dialog. Missing marks no longer cause a property access error. The targeted errors cleared and only five existing teacher-page diagnostics remained.
 - P0-006.9 uses typed student rows without placeholder records and wires the caller-provided question dialog triggers. `pnpm typecheck` passed all five frontend app configs locally and is now a CI gate. The 16-diagnostic baseline is resolved. Lint diagnostics remain open.
 - GitHub Actions passed on all five code commits. The last run passed frontend typechecking, five builds, the existing test and coverage commands, and all three Chromium tests. [GitHub Actions run](https://github.com/dhananjaykakade/evolve-ai-updated/actions/runs/46249084021)
+
+## 2026-11-29 · Frontend lint cleanup
+
+- P0-006.10 changed the command dialog and textarea props to equivalent type aliases. The targeted lint check passed all ten files. This batch started with 62 lint errors and 65 warnings across the five apps.

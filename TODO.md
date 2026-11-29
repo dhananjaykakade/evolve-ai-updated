@@ -16,6 +16,7 @@
   - [x] **P0-006.7** Fix standalone test UI contracts. Align folder props and handle the unavailable API tab without crashing. Pass the `Evolve-Test` app typecheck.
   - [x] **P0-006.8** Share teacher feedback types. Align the assignment card and feedback dialog payloads and allow existing submissions without marks. Verify both components clear the teacher typecheck.
   - [x] **P0-006.9** Fix teacher student-list and modal contracts. Use typed student rows and honor caller-provided question triggers. Pass `pnpm typecheck` for all five frontends and enable it in CI.
+  - [x] **P0-006.10** Use prop aliases for shared frontend controls. Remove the ten empty-interface lint errors across the five apps while keeping the same prop contracts.
 - [ ] **P0-007** (P0) Establish test and coverage infrastructure. Status is in progress. Dependencies are P0-003, P0-006. Verify unit, integration, component, and browser commands, isolated fixtures, deterministic mocks, and all four coverage metrics covering eligible source.
   - [x] **P0-007.1** Auth HTTP integration tests. Depends on P0-003. Verify allowed and denied requests with the actual middleware on a loopback fixture and run the suite from the root test command.
   - [x] **P0-007.2** Frontend component tests. Depends on P0-003. Verify native button and link semantics using the actual shared component and run the suite from the root test command.
