@@ -19,6 +19,6 @@
 ## 2026-11-29 · P0-003 task-branch CI
 
 - The CI workflow now runs on pushes to `chore/p0-*` through `chore/p3-*`, in addition to `main` pushes and pull requests. The existing frozen install, unit-test, and workspace build checks run for those branches.
-- Task branches are stacked on their prerequisites. The baseline branch and P0-002 branch are on `origin`. Confirm the first remote CI run before marking P0-003 complete.
+- Task branches are stacked on their prerequisites. The baseline, P0-002, and P0-003 branches are on `origin`. P0-003 is complete. Local YAML validation and four unit tests passed. The first GitHub Actions run passed frozen install, unit tests, and all four workspace builds on commit `a2e9dc6`. [GitHub Actions run](https://github.com/dhananjaykakade/evolve-ai-updated/actions/runs/46244357070)
 
-Resume from P0-003 for remote CI verification. Continue defensive configuration work under P0-004 independently of owner rotation. Use `PROJECT_CONTEXT.md` and the baseline audit before inspecting additional files.
+Resume from P0-004 on its own branch. Continue defensive configuration work independently of owner rotation. Use `PROJECT_CONTEXT.md` and the baseline audit before inspecting additional files.
