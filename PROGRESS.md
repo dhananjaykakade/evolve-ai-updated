@@ -36,4 +36,8 @@
 - P0-007.3 adds `pnpm test:coverage` locally and in CI. On Node 22.12.0, c8 ran 11 auth tests and reported 7.90% statements, 46.15% branches, 23.40% functions, and 7.90% lines for `backend-service/auth-service/index.js` and `src/**/*.js`, including unexecuted files. JSON and LCOV reports go under `backend-service/auth-service/coverage/`. Browser tests and coverage for the other packages remain open under P0-007.
 - GitHub Actions passed for the three stacked task commits `00ce0be`, `01afbb6`, and `fd8ed74`. The latest code run passed the frozen install, all test suites, auth coverage reporting, and four workspace builds. [GitHub Actions run](https://github.com/dhananjaykakade/evolve-ai-updated/actions/runs/46246023702)
 
-Resume with P0-005 on its own branch while P0-004 awaits operator verification. Use `PROJECT_CONTEXT.md` and the baseline audit before inspecting additional files.
+## 2026-11-29 · Isolation, workspace, and browser batch
+
+- P0-005.1 documents the exam isolation gaps and release criteria in `DECISIONS.md`. Production startup stops before Docker initialization. Independent review and runtime isolation validation are still required under P0-005.
+
+Use `PROJECT_CONTEXT.md` and the baseline audit before inspecting additional files. P0-004 remains open for operator verification.

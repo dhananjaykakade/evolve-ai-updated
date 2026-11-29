@@ -12,6 +12,9 @@ const __dirname = path.dirname(__filename);
 import { exec } from 'child_process';
 import util,{promisify } from 'util';
 
+if (process.env.NODE_ENV === 'production') {
+  throw new Error('Exam execution is disabled in production until its isolation review is approved.');
+}
 
 const docker = new Docker();
 const app = express();
