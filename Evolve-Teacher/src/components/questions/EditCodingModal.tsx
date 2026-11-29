@@ -13,19 +13,12 @@ import {
   SelectValue,
 } from "../ui/select";
 
+import type { CodingQuestion } from '@/types/questions';
+
 interface EditCodingModalProps {
-  question: {
-    _id: string;
-    title: string;
-    description: string;
-    difficulty: string;
-    language: string;
-    starterCode: string;
-    testCases: { input: string; expectedOutput: string }[];
-    marks: number;
-  };
+  question: CodingQuestion;
   onClose: () => void;
-  onSuccess: (updatedQuestion: any) => void;
+  onSuccess: (updatedQuestion: CodingQuestion) => void;
 }
 
 export const EditCodingModal: React.FC<EditCodingModalProps> = ({

@@ -32,26 +32,13 @@ import { Button } from "../ui/button";
         refer this question and make interfce for question
 
  */
-interface MCQOption {
-    id: string;
-    text: string;
-    }
-interface MCQQuestion {
-    _id: string;
-    testId: string;
-    questionText: string;
-    options: MCQOption[];
-    correctOptionId: string;
-    marks: number;
-    createdAt: string;
-    updatedAt: string;
-}
+import type { MCQQuestion } from '@/types/questions';
 
 export const MCQCard = ({ question, onDelete,onEdit }: { question: MCQQuestion; onDelete: () => void ; onEdit:() => void}) => (
   <div className="p-4 border rounded shadow-sm space-y-2">
     <h3 className="font-semibold">{question.questionText}</h3>
     <ul className="list-disc pl-5 text-sm">
-      {question.options.map((opt: MCQOption) => (
+      {question.options.map(opt => (
         <li key={opt.id}>
           <strong>{opt.id}:</strong> {opt.text}
         </li>

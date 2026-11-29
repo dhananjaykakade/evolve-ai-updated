@@ -11,25 +11,27 @@ import { CodingCard } from "@/components/questions/CodingCard";
 import { EditMCQModal } from "@/components/questions/EditMCQModal";
 import { EditCodingModal } from "@/components/questions/EditCodingModal";
 import { Skeleton } from "@/components/ui/skeleton";
+import type { CodingQuestion, MCQQuestion } from '@/types/questions';
 
-interface Test {
+type Test = {
   _id: string;
   title: string;
-  type: string;
-  questions: any[];
-}
+} & (
+  | { type: 'MCQ'; questions: MCQQuestion[] }
+  | { type: 'CODING'; questions: CodingQuestion[] }
+);
 
 const TestDetail: React.FC = () => {
   const { testId } = useParams();
   const [test, setTest] = useState<Test | null>(null);
   const [loading, setLoading] = useState(true);
-  const [editingMCQ, setEditingMCQ] = useState<any | null>(null);
-  const [editingCoding, setEditingCoding] = useState<any | null>(null);
+  const [editingMCQ, setEditingMCQ] = useState<MCQQuestion | null>(null);
+  const [editingCoding, setEditingCoding] = useState<CodingQuestion | null>(null);
 
   const fetchTestDetails = async () => {
     setLoading(true);
     try {
-      const res = await axios.get(`http://localhost:9001/teacher/tests/${testId}`);
+      const res = await axios.get<{ data: Test }>(`http://localhost:9001/teacher/tests/${testId}`);
       const data = res.data.data;
       setTest(data);
     } catch (error) {
@@ -64,7 +66,7 @@ const TestDetail: React.FC = () => {
     }
   };
 
-  const handleUpdateMCQ = async (updatedQuestion: any) => {
+  const handleUpdateMCQ = async (updatedQuestion: MCQQuestion) => {
     try {
       await axios.put(`http://localhost:9001/teacher/questions/${updatedQuestion._id}`, updatedQuestion);
       toast.success("MCQ updated successfully");
@@ -75,7 +77,7 @@ const TestDetail: React.FC = () => {
     }
   };
 
-  const handleUpdateCoding = async (updatedQuestion: any) => {
+  const handleUpdateCoding = async (updatedQuestion: CodingQuestion) => {
     try {
       await axios.put(`http://localhost:9001/teacher/coding/question/${updatedQuestion._id}`, updatedQuestion);
       toast.success("Coding question updated successfully");
@@ -171,23 +173,22 @@ const TestDetail: React.FC = () => {
             </div>
           ) : (
             <div className="grid gap-4">
-              {test.questions.map((q: any) => (
-                test.type === "MCQ" ? (
+              {test.type === "MCQ"
+                ? test.questions.map(q => (
                   <MCQCard 
                     key={q._id} 
                     question={q} 
                     onDelete={() => handleDeleteMCQ(q._id)}
                     onEdit={() => setEditingMCQ(q)}
                   />
-                ) : (
+                )) : test.questions.map(q => (
                   <CodingCard 
                     key={q._id} 
                     question={q} 
                     onDelete={() => handleDeleteCoding(q._id)}
                     onEdit={() => setEditingCoding(q)}
                   />
-                )
-              ))}
+                ))}
             </div>
           )}
         </div>

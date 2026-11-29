@@ -20,6 +20,7 @@
   - [x] **P0-006.11** Align Tailwind plugin imports. Remove all five CommonJS import diagnostics and verify all frontend builds.
   - [x] **P0-006.12** Type the exam data and monitoring events. Replace untyped question and response handling and pass exam lint and typechecking.
   - [x] **P0-006.13** Clean up standalone test UI lint. Type file traversal and opaque API values. Retain terminal control filtering and pass standalone lint and typechecking.
+  - [x] **P0-006.14** Align teacher question types across views. Share the API and dialog shapes for coding and MCQ questions. Pass targeted question lint and the workspace typecheck.
 - [ ] **P0-007** (P0) Establish test and coverage infrastructure. Status is in progress. Dependencies are P0-003, P0-006. Verify unit, integration, component, and browser commands, isolated fixtures, deterministic mocks, and all four coverage metrics covering eligible source.
   - [x] **P0-007.1** Auth HTTP integration tests. Depends on P0-003. Verify allowed and denied requests with the actual middleware on a loopback fixture and run the suite from the root test command.
   - [x] **P0-007.2** Frontend component tests. Depends on P0-003. Verify native button and link semantics using the actual shared component and run the suite from the root test command.
@@ -38,4 +39,4 @@
 - [ ] **P1-006** (P1) Finish onboarding, API, operations, and release documentation. Status is open. Dependencies are P0-006, P1-004. Verify fresh-clone guide, API and env docs, runbooks, backups, recovery, release conventions, and deployment guides.
 - [ ] **P0-011** (P0) Perform final readiness audit. Status is open. Dependencies are P0-009, P0-010, P1-005, P1-006, P2-001, P2-002. Publish measured final report with local and remote evidence, rollback/restore checks where available, and outstanding risks.
 
-Resume with the remaining tooling work under P0-006 or the highest-priority independently actionable P0 item. P0-004 awaits owner rotation and deployment verification. P0-005 awaits independent review. Task dependencies describe verification order and allow independent groundwork in parallel.
+Resume with the 25 remaining lint errors under P0-006, 15 in Student and 10 in Teacher, or the highest-priority independently actionable P0 item. P0-004 awaits owner rotation and deployment verification. P0-005 awaits independent review. Task dependencies describe verification order and allow independent groundwork in parallel.

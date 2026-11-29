@@ -34,26 +34,7 @@ import { Button } from "../ui/button";
                 refer this question and make interfce for question
  */
 
-interface CodingTestCase {
-  input: string;
-  expectedOutput: string;
-    _id: string;
-}
-
-interface CodingQuestion {
-
-    title: string;
-    testId: string;
-    description: string;
-    difficulty: string;
-    Language: string;
-    starterCode: string;
-    testCases: CodingTestCase[];
-    marks: number;
-    createdAt: string;
-    updatedAt: string;
-
-}
+import type { CodingQuestion } from '@/types/questions';
 
 export const CodingCard = ({ question, onDelete,onEdit }: { question: CodingQuestion; onDelete: () => void;onEdit:() => void }) => (
   <div className="p-4 border rounded shadow-sm space-y-2">

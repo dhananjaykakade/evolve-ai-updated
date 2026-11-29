@@ -6,16 +6,12 @@ import axios from "axios";
 import { Textarea } from "../ui/textarea";
 import { toast } from "sonner";
 
+import type { MCQQuestion } from '@/types/questions';
+
 interface EditMCQModalProps {
-  question: {
-    _id: string;
-    questionText: string;
-    options: { id: string; text: string }[];
-    correctOptionId: string;
-    marks: number;
-  };
+  question: MCQQuestion;
   onClose: () => void;
-  onSuccess: (updatedQuestion: any) => void;
+  onSuccess: (updatedQuestion: MCQQuestion) => void;
 }
 
 export const EditMCQModal: React.FC<EditMCQModalProps> = ({
