@@ -32,5 +32,6 @@
 ## 2026-11-29 · Testing batch
 
 - P0-007.1 adds four auth HTTP integration tests to `pnpm test`. The fixture binds to loopback and uses a signing key generated for the test. The current expired-token response uses the generic 401 message. The suite records the existing contract and requires no databases or external calls.
+- P0-007.2 adds a Vite-rendered component suite to `pnpm test`. Two cases passed for the shared `Evolve-main` Button, covering disabled submission and link semantics. The suite renders with local env loading disabled. Browser interactions remain open under P0-007.
 
 Resume with P0-005 on its own branch while P0-004 awaits operator verification. Use `PROJECT_CONTEXT.md` and the baseline audit before inspecting additional files.
