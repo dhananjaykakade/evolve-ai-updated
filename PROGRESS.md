@@ -21,4 +21,11 @@
 - The CI workflow now runs on pushes to `chore/p0-*` through `chore/p3-*`, in addition to `main` pushes and pull requests. The existing frozen install, unit-test, and workspace build checks run for those branches.
 - Task branches are stacked on their prerequisites. The baseline, P0-002, and P0-003 branches are on `origin`. P0-003 is complete. Local YAML validation and four unit tests passed. The first GitHub Actions run passed frozen install, unit tests, and all four workspace builds on commit `a2e9dc6`. [GitHub Actions run](https://github.com/dhananjaykakade/evolve-ai-updated/actions/runs/46244357070)
 
-Resume from P0-004 on its own branch. Continue defensive configuration work independently of owner rotation. Use `PROJECT_CONTEXT.md` and the baseline audit before inspecting additional files.
+## 2026-11-29 · P0-004 configuration hardening
+
+- Fresh setup generates one shared JWT secret for auth, teacher, and student. A partial setup requires the operator to supply the existing shared value. Existing env files are preserved. The auth entry point validates required configuration before service initialization and rejects known JWT placeholders in production.
+- `Evolve-Test` no longer reads a shared bearer credential. Its isolated production build excluded a synthetic legacy credential. Deployments whose upstream requires that credential need a server-side authentication path and validation before release. Rotate any bearer key deployed in a prior browser bundle.
+- Added backend and standalone frontend env templates. Git ignores `.env` and all `.env.*` files except `.env.example`. Local validation used synthetic values and made no external service calls.
+- `pnpm test` passed seven tests. Setup syntax checks passed. Launching the auth entry point with an empty configuration stopped at validation before it connected to any service. The owner still needs to rotate the exposed MongoDB credential and verify consumers with the replacement value.
+
+Resume with P0-005 on its own branch while P0-004 awaits operator verification. Use `PROJECT_CONTEXT.md` and the baseline audit before inspecting additional files.

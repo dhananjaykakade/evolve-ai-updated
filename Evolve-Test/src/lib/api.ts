@@ -199,7 +199,6 @@ interface ApiResponse<T> {
           headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json',
-            // 'Authorization': `Bearer ${import.meta.env.VITE_API_SECRET || ''}`,
           },
           body: JSON.stringify({
             method: 'POST',
@@ -235,7 +234,6 @@ interface ApiResponse<T> {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${import.meta.env.VITE_API_SECRET || ''}`,
           },
           body: JSON.stringify({
             method: 'POST',
@@ -516,4 +514,3 @@ interface ApiResponse<T> {
         }
       }
     };
-  

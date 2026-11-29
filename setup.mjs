@@ -19,6 +19,7 @@ import { existsSync, writeFileSync, mkdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import http from 'http';
+import { setupJwtSecret } from './scripts/setup-jwt.mjs';
 
 const execAsync = promisify(exec);
 const __filename = fileURLToPath(import.meta.url);
@@ -132,7 +133,7 @@ function createEnvFile(filePath, content) {
   if (!existsSync(dir)) {
     mkdirSync(dir, { recursive: true });
   }
-  writeFileSync(filePath, content.trim() + '\n', 'utf8');
+  writeFileSync(filePath, content.trim() + '\n', { encoding: 'utf8', mode: 0o600, flag: 'wx' });
 }
 
 // =============================================================================
@@ -170,6 +171,8 @@ async function main() {
     // Environment Files Setup
     printHeader('📄 Setting Up Environment Files');
 
+    const jwtSecret = setupJwtSecret(__dirname);
+
     const envFiles = [
       {
         path: join(__dirname, 'database', '.env'),
@@ -201,11 +204,14 @@ REDIS_HOST=localhost
 REDIS_PORT=6379
 
 # JWT Secret
-JWT_SECRET="evolve-ai-super-secret-jwt-key-change-in-production"
+JWT_SECRET=${jwtSecret}
 
 # Email Configuration
-EMAIL_USER="your-email@gmail.com"
-EMAIL_PASS="your-app-password"
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=
+SMTP_PASS=
 
 # Service Port
 PORT=9001
@@ -216,9 +222,9 @@ STUDENT_SERVICE_URL="http://localhost:9002"
 TEACHER_SERVICE_URL="http://localhost:9003"
 
 # Cloudinary (Optional)
-CLOUDINARY_API_KEY="your-api-key"
-CLOUDINARY_API_SECRET="your-api-secret"
-CLOUDINARY_CLOUD_NAME="your-cloud-name"
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+CLOUDINARY_CLOUD_NAME=
         `,
       },
       {
@@ -235,7 +241,7 @@ AUTH_SERVICE_URL="http://localhost:9001"
 STUDENT_SERVICE_URL="http://localhost:9002"
 
 # JWT Secret (should match auth service)
-JWT_SECRET="evolve-ai-super-secret-jwt-key-change-in-production"
+JWT_SECRET=${jwtSecret}
         `,
       },
       {
@@ -252,7 +258,7 @@ AUTH_SERVICE_URL="http://localhost:9001"
 TEACHER_SERVICE_URL="http://localhost:9003"
 
 # JWT Secret (should match auth service)
-JWT_SECRET="evolve-ai-super-secret-jwt-key-change-in-production"
+JWT_SECRET=${jwtSecret}
         `,
       },
       {

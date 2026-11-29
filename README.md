@@ -29,6 +29,8 @@ That's it! The setup script will:
 
 **For detailed setup options and troubleshooting, see [SETUP_GUIDE.md](SETUP_GUIDE.md)**
 
+Fresh local setup generates one shared JWT signing key for the auth, teacher, and student services. If some of those `.env` files already exist, provide the existing shared `JWT_SECRET` through your environment or configure the missing files manually. Use each service's `.env.example` when configuring a service by hand. Set `NODE_ENV=production` for production auth deployments and supply the database URL and a generated signing key through your secret store.
+
 ---
 
 ## Overview

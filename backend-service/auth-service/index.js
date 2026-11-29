@@ -1,6 +1,7 @@
+import "dotenv/config";
+import "./src/config/validate-startup.js";
 import express from "express";
 import cors from "cors";
-import dotenv from "dotenv";
 import errorMiddleware from "./src/middlewares/errorMiddleware.js"
 import adminRoutes from "./src/routes/adminRoutes.js";
 import teacherRoutes from "./src/routes/teacherRoutes.js";
@@ -14,7 +15,6 @@ import adminRoutesV2 from "./src/routes/v2/adminRoutes.js";
 import teacherRoutesV2 from "./src/routes/v2/teacherRoutes.js";
 import studentRoutesV2 from "./src/routes/v2/studentRoutes.js";
 
-dotenv.config();
 const app = express();
 app.use(cors(
   {

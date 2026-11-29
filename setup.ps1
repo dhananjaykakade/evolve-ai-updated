@@ -130,6 +130,9 @@ else {
 
 Print-Header "📄 Setting Up Environment Files"
 
+$setupJwtSecret = node scripts/setup-jwt.mjs
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
 # Database .env
 if (-not (Test-Path "database\.env")) {
     Print-Step "Creating database\.env from template..."
@@ -167,11 +170,14 @@ REDIS_HOST=localhost
 REDIS_PORT=6379
 
 # JWT Secret
-JWT_SECRET="evolve-ai-super-secret-jwt-key-change-in-production"
+JWT_SECRET=$setupJwtSecret
 
 # Email Configuration
-EMAIL_USER="your-email@gmail.com"
-EMAIL_PASS="your-app-password"
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=
+SMTP_PASS=
 
 # Service Port
 PORT=8001
@@ -182,9 +188,9 @@ STUDENT_SERVICE_URL="http://localhost:9002"
 TEACHER_SERVICE_URL="http://localhost:9003"
 
 # Cloudinary (Optional)
-CLOUDINARY_API_KEY="your-api-key"
-CLOUDINARY_API_SECRET="your-api-secret"
-CLOUDINARY_CLOUD_NAME="your-cloud-name"
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+CLOUDINARY_CLOUD_NAME=
 "@ | Out-File -FilePath "backend-service\auth-service\.env" -Encoding UTF8
     Print-Success "Created auth-service\.env"
 }
@@ -207,7 +213,7 @@ AUTH_SERVICE_URL="http://localhost:8001"
 STUDENT_SERVICE_URL="http://localhost:9002"
 
 # JWT Secret (should match auth service)
-JWT_SECRET="evolve-ai-super-secret-jwt-key-change-in-production"
+JWT_SECRET=$setupJwtSecret
 "@ | Out-File -FilePath "backend-service\teacher-service\.env" -Encoding UTF8
     Print-Success "Created teacher-service\.env"
 }
@@ -230,7 +236,7 @@ AUTH_SERVICE_URL="http://localhost:8001"
 TEACHER_SERVICE_URL="http://localhost:9003"
 
 # JWT Secret (should match auth service)
-JWT_SECRET="evolve-ai-super-secret-jwt-key-change-in-production"
+JWT_SECRET=$setupJwtSecret
 "@ | Out-File -FilePath "backend-service\student-service\.env" -Encoding UTF8
     Print-Success "Created student-service\.env"
 }

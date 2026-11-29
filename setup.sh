@@ -143,6 +143,10 @@ fi
 
 print_header "📄 Setting Up Environment Files"
 
+setup_jwt_secret=$(node scripts/setup-jwt.mjs) || exit $?
+setup_env_umask=$(umask)
+umask 077
+
 # Database .env
 if [ ! -f "database/.env" ]; then
   print_step "Creating database/.env from template..."
@@ -170,7 +174,7 @@ fi
 # Auth Service .env
 if [ ! -f "backend-service/auth-service/.env" ]; then
   print_step "Creating auth-service/.env..."
-  cat > backend-service/auth-service/.env << 'EOF'
+  cat > backend-service/auth-service/.env << EOF
 # Database URLs
 DATABASE_URL="postgresql://postgres:postgres@localhost:5433/evolve?schema=public"
 
@@ -179,11 +183,14 @@ REDIS_HOST=localhost
 REDIS_PORT=6379
 
 # JWT Secret
-JWT_SECRET="evolve-ai-super-secret-jwt-key-change-in-production"
+JWT_SECRET=${setup_jwt_secret}
 
 # Email Configuration
-EMAIL_USER="your-email@gmail.com"
-EMAIL_PASS="your-app-password"
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=
+SMTP_PASS=
 
 # Service Port
 PORT=8001
@@ -194,9 +201,9 @@ STUDENT_SERVICE_URL="http://localhost:9002"
 TEACHER_SERVICE_URL="http://localhost:9003"
 
 # Cloudinary (Optional)
-CLOUDINARY_API_KEY="your-api-key"
-CLOUDINARY_API_SECRET="your-api-secret"
-CLOUDINARY_CLOUD_NAME="your-cloud-name"
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+CLOUDINARY_CLOUD_NAME=
 EOF
   print_success "Created auth-service/.env"
 else
@@ -206,7 +213,7 @@ fi
 # Teacher Service .env
 if [ ! -f "backend-service/teacher-service/.env" ]; then
   print_step "Creating teacher-service/.env..."
-  cat > backend-service/teacher-service/.env << 'EOF'
+  cat > backend-service/teacher-service/.env << EOF
 # MongoDB
 MONGO_URI="mongodb://localhost:27019/evolve_teacher"
 
@@ -218,7 +225,7 @@ AUTH_SERVICE_URL="http://localhost:8001"
 STUDENT_SERVICE_URL="http://localhost:9002"
 
 # JWT Secret (should match auth service)
-JWT_SECRET="evolve-ai-super-secret-jwt-key-change-in-production"
+JWT_SECRET=${setup_jwt_secret}
 EOF
   print_success "Created teacher-service/.env"
 else
@@ -228,7 +235,7 @@ fi
 # Student Service .env
 if [ ! -f "backend-service/student-service/.env" ]; then
   print_step "Creating student-service/.env..."
-  cat > backend-service/student-service/.env << 'EOF'
+  cat > backend-service/student-service/.env << EOF
 # MongoDB
 MONGO_URI="mongodb://localhost:27019/evolve_student"
 
@@ -240,7 +247,7 @@ AUTH_SERVICE_URL="http://localhost:8001"
 TEACHER_SERVICE_URL="http://localhost:9003"
 
 # JWT Secret (should match auth service)
-JWT_SECRET="evolve-ai-super-secret-jwt-key-change-in-production"
+JWT_SECRET=${setup_jwt_secret}
 EOF
   print_success "Created student-service/.env"
 else
@@ -296,6 +303,8 @@ fi
 # =============================================================================
 # Install Dependencies
 # =============================================================================
+
+umask "$setup_env_umask"
 
 if [ "$SKIP_INSTALL" = false ]; then
   print_header "📦 Installing Dependencies"
