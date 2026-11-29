@@ -12,6 +12,7 @@
   - [x] **P0-007.1** Auth HTTP integration tests. Depends on P0-003. Verify allowed and denied requests with the actual middleware on a loopback fixture and run the suite from the root test command.
   - [x] **P0-007.2** Frontend component tests. Depends on P0-003. Verify native button and link semantics using the actual shared component and run the suite from the root test command.
   - [x] **P0-007.3** Auth coverage baseline. Depends on P0-007.1. Report statements, branches, functions, and lines for the auth entry point and runtime sources, including unexecuted files. Run reporting in CI.
+  - [x] **P0-007.4** Admin login browser tests. Depends on P0-006.1. Verify the protected-route redirect, input validation, and rejected login in Chromium with a mock response and no external API calls.
 - [ ] **P0-008** (P0) Review auth, authorization, and dependency risks. Status is open. Dependencies are P0-004, P0-007. Document threat model and support policy, characterize role/session boundaries, remediate findings, and verify dependency and container security scans.
 - [ ] **P1-001** (P1) Modernize auth, student, and teacher services. Status is open. Dependencies are P0-007. Preserve contracts with tests and add incremental typing, validation, errors, health, and shutdown.
 - [ ] **P1-002** (P1) Modernize notification, AI, grading, and exam services. Status is open. Dependencies are P0-005, P0-007. Preserve contracts with tests, isolate startup, bound external calls, and characterize safe execution coordination.
@@ -25,4 +26,4 @@
 - [ ] **P1-006** (P1) Finish onboarding, API, operations, and release documentation. Status is open. Dependencies are P0-006, P1-004. Verify fresh-clone guide, API and env docs, runbooks, backups, recovery, release conventions, and deployment guides.
 - [ ] **P0-011** (P0) Perform final readiness audit. Status is open. Dependencies are P0-009, P0-010, P1-005, P1-006, P2-001, P2-002. Publish measured final report with local and remote evidence, rollback/restore checks where available, and outstanding risks.
 
-Resume with P0-005 or the highest-priority independently actionable P0 item. Keep P0-004 open until owner rotation and deployment verification are confirmed. Task dependencies describe verification order and allow independent groundwork in parallel.
+Resume with the remaining tooling work under P0-006 or the highest-priority independently actionable P0 item. P0-004 awaits owner rotation and deployment verification. P0-005 awaits independent review. Task dependencies describe verification order and allow independent groundwork in parallel.

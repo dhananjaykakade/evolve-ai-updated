@@ -31,3 +31,5 @@ jobs:
       - run: pnpm test
       - run: pnpm test:coverage
       - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium --only-shell
+      - run: pnpm test:browser
