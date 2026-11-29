@@ -48,3 +48,4 @@ Use `PROJECT_CONTEXT.md` and the baseline audit before inspecting additional fil
 ## 2026-11-29 · Shared workspace tooling
 
 - P0-006.2 uses shared TypeScript settings under `config/frontend` and checks app-local copies with `pnpm tooling:check`. This preserves the five standalone build contexts and the student app's cross-package includes. `pnpm typecheck` reports the same 16 existing frontend diagnostics before and after generation. Typechecking remains separate from the passing CI gates until those errors are addressed.
+- P0-006.3 adds ESLint to the shared settings and exposes `pnpm lint`. The same 63 errors and 65 warnings were reported across the five frontends before and after synchronizing. CI checks for config drift. Full lint remains a separate command while those diagnostics are resolved.

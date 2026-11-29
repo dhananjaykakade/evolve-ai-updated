@@ -38,6 +38,7 @@
     "tooling:sync": "node scripts/sync-frontend-config.mjs --write",
     "tooling:check": "node scripts/sync-frontend-config.mjs",
     "typecheck": "pnpm --filter \"./Evolve-*\" --no-bail exec tsc --noEmit -p tsconfig.app.json",
+    "lint": "pnpm --filter \"./Evolve-*\" -r --no-bail run lint",
     "test": "pnpm run test:unit && pnpm run test:integration && pnpm run test:component",
     "test:unit": "pnpm --filter auth-service test",
     "test:integration": "pnpm --filter auth-service test:integration",
