@@ -7,6 +7,7 @@
   "scripts": {
     "test": "node --test \"test/*.test.js\"",
     "test:integration": "node --test \"test/integration/*.test.js\"",
+    "test:coverage": "c8 node --test \"test/*.test.js\" \"test/integration/*.test.js\"",
     "dev": "nodemon index.js",
     "seed": "node prisma/seed.js",
     "migrate": "prisma migrate deploy && prisma generate",
@@ -39,6 +40,7 @@
     "winston-daily-rotate-file": "^5.0.0"
   },
   "devDependencies": {
+    "c8": "12.0.0",
     "node-gyp": "^11.5.0",
     "prisma": "^6.5.0"
   }

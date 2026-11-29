@@ -35,6 +35,7 @@
     "test:unit": "pnpm --filter auth-service test",
     "test:integration": "pnpm --filter auth-service test:integration",
     "test:component": "pnpm --filter ./Evolve-main test:component",
+    "test:coverage": "pnpm --filter auth-service test:coverage",
     "clean": "pnpm --filter auth-service clean && pnpm --filter teacher-service clean && pnpm --filter student-service clean && pnpm --filter api-gateway clean",
     "health": "curl -s http://localhost:9001/health | json_pp",
     "status": "node dev-helper.mjs health",
