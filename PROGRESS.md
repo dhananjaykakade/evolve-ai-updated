@@ -9,4 +9,11 @@
 - Known limits include the standalone `Evolve-Test` build, backend startup and container builds, shared workspace lint and type checks, and remote CI. No live services were contacted by the tests. The owner must rotate the exposed MongoDB credential. Exam deployment depends on independent isolation review.
 - Proposed commit message is `chore: establish modernization baseline and initial CI`.
 
-Resume from P0-002. Verify standalone build prerequisites without using browser credentials and inventory backend runtime prerequisites without connecting to external services. Continue defensive configuration work under P0-004 independently of owner rotation. Use `PROJECT_CONTEXT.md` and the baseline audit before inspecting additional files.
+## 2026-11-29 · P0-002 build baseline
+
+- All five frontend builds have evidence. The four workspace builds passed in the initial checkpoint. `Evolve-Test` built from a Git snapshot without local env files using the installed `Evolve-main` dependency tree, which matches every declared `Evolve-Test` dependency range.
+- `bun install --frozen-lockfile --ignore-scripts` initially hit a cache permission error, then failed during extraction with `ENOSPC` using an isolated cache. An independent Bun install still needs verification under P0-006.
+- Seven Node entry points passed `node --check` and their static direct imports resolved in the current installation. The FastAPI entry point parsed with Python 3.11.0. Docker Engine was unavailable. Backend startup and integration remain unverified.
+- No live application services were started. No new automated tests or coverage were added in this documentation checkpoint.
+
+Resume from P0-003 for remote CI verification. Continue defensive configuration work under P0-004 independently of owner rotation. Use `PROJECT_CONTEXT.md` and the baseline audit before inspecting additional files.

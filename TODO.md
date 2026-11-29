@@ -1,7 +1,7 @@
 # Modernization backlog
 
 - [x] **P0-001** (P0) Capture initial repository audit and checkpoints. Status is done. No dependencies. Record Git baseline, workspace inventory, evidence for assessment claims, and prioritized gaps.
-- [ ] **P0-002** (P0) Establish install and build baseline. Status is in progress. Dependencies are P0-001. Verify frozen install, workspace builds, and standalone or backend prerequisites. Record pass/fail evidence for each package.
+- [x] **P0-002** (P0) Establish install and build baseline. Status is done. Dependencies are P0-001. Verify frozen install, workspace builds, and standalone or backend prerequisites. Record pass/fail evidence for each package.
 - [ ] **P0-003** (P0) Add initial characterization and CI. Status is implemented, remote CI unverified. Dependencies are P0-001. Root/auth test entry points pass locally and the first GitHub Actions run confirms the frozen install, tests, and build gates.
 - [ ] **P0-004** (P0) Contain credential exposure and harden configuration. Status is open. Dependencies are P0-001. Owner rotates exposed MongoDB credentials. Verify browser secret handling, setup defaults, and ignored env files. Add safe examples and startup validation.
 - [ ] **P0-005** (P0) Review exam execution isolation. Status is open. Dependencies are P0-001. Review host, network, resource, credential, and cleanup boundaries. Record safe design and independent review before deployment.
@@ -20,4 +20,4 @@
 - [ ] **P1-006** (P1) Finish onboarding, API, operations, and release documentation. Status is open. Dependencies are P0-006, P1-004. Verify fresh-clone guide, API and env docs, runbooks, backups, recovery, release conventions, and deployment guides.
 - [ ] **P0-011** (P0) Perform final readiness audit. Status is open. Dependencies are P0-009, P0-010, P1-005, P1-006, P2-001, P2-002. Publish measured final report with local and remote evidence, rollback/restore checks where available, and outstanding risks.
 
-Resume with P0-002 or the highest-priority independently actionable P0 item. Task dependencies describe verification order and allow independent groundwork in parallel.
+Resume with P0-003 or the highest-priority independently actionable P0 item. Task dependencies describe verification order and allow independent groundwork in parallel.
