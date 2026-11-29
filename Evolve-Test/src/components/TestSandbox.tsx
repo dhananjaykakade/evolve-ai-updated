@@ -10,7 +10,6 @@ import { toast } from 'sonner';
 import FileExplorer, { FileSystemItem, FileType } from './FileExplorer';
 import CodeEditor from './CodeEditor';
 import LivePreview from './LivePreview';
-import {EvaluationPortal} from './ApiTester';
 import { createDefaultFiles, findFileById, extractPreviewContent, updateFileContent } from '@/utils/sandboxUtils';
 
 interface TestSandboxProps {
@@ -124,7 +123,6 @@ const TestSandbox: React.FC<TestSandboxProps> = ({
   };
   
   // Base URL for API testing
-  const apiBaseUrl = 'https://jsonplaceholder.typicode.com'; // Example API for testing
 
   return (
     <div className="h-[calc(100vh-120px)] flex flex-col">
@@ -191,7 +189,7 @@ const TestSandbox: React.FC<TestSandboxProps> = ({
             </TabsContent>
             
             <TabsContent value="api" className="flex-1 p-0 pt-1">
-              <ApiTester baseUrl={apiBaseUrl} />
+              <p className="p-4 text-sm text-muted-foreground">API testing is unavailable in this workspace.</p>
             </TabsContent>
           </Tabs>
         </ResizablePanel>

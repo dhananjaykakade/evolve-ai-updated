@@ -13,6 +13,7 @@
   - [x] **P0-006.4** Add formatting defaults. Depends on P0-006.3. Install a pinned formatter, document the shared-tooling format commands, and enforce formatting for those files in CI.
   - [x] **P0-006.5** Align admin account creation request types. Preserve the posted payloads and pass the `Evolve-main` app typecheck.
   - [x] **P0-006.6** Align exam startup and query state. Require an assigned test ID, restore the query error redirect, and pass the `Evolve-Exam` app typecheck.
+  - [x] **P0-006.7** Fix standalone test UI contracts. Align folder props and handle the unavailable API tab without crashing. Pass the `Evolve-Test` app typecheck.
 - [ ] **P0-007** (P0) Establish test and coverage infrastructure. Status is in progress. Dependencies are P0-003, P0-006. Verify unit, integration, component, and browser commands, isolated fixtures, deterministic mocks, and all four coverage metrics covering eligible source.
   - [x] **P0-007.1** Auth HTTP integration tests. Depends on P0-003. Verify allowed and denied requests with the actual middleware on a loopback fixture and run the suite from the root test command.
   - [x] **P0-007.2** Frontend component tests. Depends on P0-003. Verify native button and link semantics using the actual shared component and run the suite from the root test command.

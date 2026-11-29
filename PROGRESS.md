@@ -56,3 +56,4 @@ Use `PROJECT_CONTEXT.md` and the baseline audit before inspecting additional fil
 
 - P0-006.5 aligns the admin API client types with the existing create forms. The `Evolve-main` app typecheck passed. Outgoing payloads are preserved.
 - P0-006.6 makes the exam landing controls require an assigned test ID and observes query failures through the supported query error state. The `Evolve-Exam` app typecheck passed.
+- P0-006.7 aligns the standalone file-tree props with their implementations and supplies an unavailable state for the API tab's unresolved component. The `Evolve-Test` app typecheck passed.

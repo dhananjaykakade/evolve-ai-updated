@@ -203,7 +203,7 @@ TreeIndicator.displayName = "TreeIndicator";
 
 type FolderProps = {
   expandedItems?: string[];
-  element: string;
+  element: React.ReactNode;
   value: string; // Added the missing 'value' property
   isSelectable?: boolean;
   isSelect?: boolean;

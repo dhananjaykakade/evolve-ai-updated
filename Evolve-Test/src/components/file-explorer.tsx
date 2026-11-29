@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/use-toast";
-import { FileIcon, FolderIcon, FolderOpenIcon, Plus, Trash2, Pencil } from "lucide-react";
+import { FileIcon, FolderIcon, Plus, Trash2, Pencil } from "lucide-react";
 import { Panel, PanelGroup, PanelResizeHandle } from "react-resizable-panels";
 
 interface FileStructure {
@@ -334,8 +334,6 @@ export function FileExplorer({
             }
             value={file.id}
             isSelectable={true}
-            closeIcon={<FolderIcon className="size-4" />}
-            openIcon={<FolderOpenIcon className="size-4" />}
             onClick={() => handleFileSelect(file)}
           >
             {file.children && renderFileTree(file.children)}
@@ -423,7 +421,6 @@ export function FileExplorer({
         <Tree 
           className="flex-1 overflow-auto"
           initialExpandedItems={expandedFolders}
-          onValueChange={(values) => setExpandedFolders(values)}
         >
           {isLoading ? (
             <div className="p-4 text-center text-muted-foreground">
