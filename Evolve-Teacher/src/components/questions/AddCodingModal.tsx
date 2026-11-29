@@ -12,7 +12,7 @@ import {
   SelectValue,
 } from "../ui/select";
 
-export const AddCodingModal = ({ testId, onSuccess }: { testId: string, onSuccess: () => void }) => {
+export const AddCodingModal = ({ testId, onSuccess, trigger }: { testId: string; onSuccess: () => void; trigger?: React.ReactElement }) => {
   const [title, setTitle] = useState("");
   const [language, setLanguage] = useState("javascript");
   const [description, setDescription] = useState("");
@@ -63,7 +63,7 @@ export const AddCodingModal = ({ testId, onSuccess }: { testId: string, onSucces
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button>Add Coding Question</Button>
+        {trigger ?? <Button>Add Coding Question</Button>}
       </DialogTrigger>
       <DialogContent className="space-y-4 max-w-2xl max-h-[90vh] overflow-y-auto">
         <h2 className="text-xl font-bold">Add Coding Question</h2>

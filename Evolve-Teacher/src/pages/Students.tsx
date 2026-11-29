@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { DashboardLayout } from "@/components/layout/Dashboard";
-import { StudentList } from "@/components/students/StudentList";
+import { StudentList, type Student } from "@/components/students/StudentList";
 import { PerformanceChart } from "@/components/students/PerformanceChart";
 import {
   Card,
@@ -15,13 +15,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
 const Students = () => {
-  const [students, setStudents] = useState([
-    // Sample data
-    { id: 1, name: "Alice", age: 18, enrolledCourses: ["Math", "Science"] },
-    { id: 2, name: "Bob", age: 19, enrolledCourses: ["Math", "English"] },
-    { id: 3, name: "Charlie", age: 20, enrolledCourses: ["Science", "English"] },
-    // Add more students here
-  ]);
+  const [students, setStudents] = useState<Student[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState("ALL");
 
@@ -34,10 +28,7 @@ const Students = () => {
         }
         const data = await response.json();
         
-        console.log("Fetched Students:", data.data.students);
-        const temp = data.data.students
-        setStudents(temp);
-        console.log("Set Students:", temp)
+        setStudents(data.data.students);
       } catch (error) {
         console.error(error);
         toast.error("Error fetching students");

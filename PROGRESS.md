@@ -58,3 +58,4 @@ Use `PROJECT_CONTEXT.md` and the baseline audit before inspecting additional fil
 - P0-006.6 makes the exam landing controls require an assigned test ID and observes query failures through the supported query error state. The `Evolve-Exam` app typecheck passed.
 - P0-006.7 aligns the standalone file-tree props with their implementations and supplies an unavailable state for the API tab's unresolved component. The `Evolve-Test` app typecheck passed.
 - P0-006.8 shares the feedback payload and submission types across the teacher card and dialog. Missing marks no longer cause a property access error. The targeted errors cleared and only five existing teacher-page diagnostics remained.
+- P0-006.9 uses typed student rows without placeholder records and wires the caller-provided question dialog triggers. `pnpm typecheck` passed all five frontend app configs locally and is now a CI gate. The 16-diagnostic baseline is resolved. Lint diagnostics remain open.

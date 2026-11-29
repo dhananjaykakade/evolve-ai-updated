@@ -12,7 +12,7 @@ import {
   SelectValue,
 } from "../ui/select";
 
-export const AddMCQModal = ({ testId, onSuccess }: { testId: string, onSuccess: () => void }) => {
+export const AddMCQModal = ({ testId, onSuccess, trigger }: { testId: string; onSuccess: () => void; trigger?: React.ReactElement }) => {
   const [open, setOpen] = useState(false);
   const [questionText, setQuestionText] = useState("");
   const [options, setOptions] = useState(["", "", "", ""]);
@@ -81,7 +81,7 @@ export const AddMCQModal = ({ testId, onSuccess }: { testId: string, onSuccess: 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button>Add MCQ Question</Button>
+        {trigger ?? <Button>Add MCQ Question</Button>}
       </DialogTrigger>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <h2 className="text-xl font-bold mb-4">Add Multiple Choice Question</h2>

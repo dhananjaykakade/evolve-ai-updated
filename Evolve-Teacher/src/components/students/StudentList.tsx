@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Badge as BadgeUI } from "@/components/ui/badge";
 
-interface Student {
+export interface Student {
   id: string;
   name: string;
   email: string;
