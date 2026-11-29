@@ -51,9 +51,9 @@ const TestSandbox: React.FC<TestSandboxProps> = ({
   const findFirstFile = (items: FileSystemItem[]): FileType | null => {
     for (const item of items) {
       if (item.type === 'file') {
-        return item as FileType;
+        return item;
       } else if (item.type === 'folder') {
-        const found = findFirstFile((item as any).children);
+        const found = findFirstFile(item.children);
         if (found) return found;
       }
     }

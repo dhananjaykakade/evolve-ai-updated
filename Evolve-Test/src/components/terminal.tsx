@@ -38,9 +38,9 @@ export function Terminal({
   // Clean and normalize terminal output
   const cleanTerminalOutput = (text: string) => {
     if (!text) return text;
-    // Remove ANSI escape codes
+    // eslint-disable-next-line no-control-regex -- ANSI terminal escapes start with the ESC control character.
     text = text.replace(/\x1B\[[0-9;]*[mGKH]/g, '');
-    // Remove other control characters but keep newlines
+    // eslint-disable-next-line no-control-regex -- Strip control characters from displayed terminal output while preserving newlines.
     return text.replace(/[\x00-\x09\x0B-\x1F\x7F-\x9F]/g, '');
   };
 

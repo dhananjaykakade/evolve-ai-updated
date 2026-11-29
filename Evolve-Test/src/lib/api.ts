@@ -26,7 +26,7 @@ interface ApiResponse<T> {
   interface ProxyRequestPayload {
     method: string;
     url: string;
-    body?: any;
+    body?: unknown;
     headers?: Record<string, string>;
   }
 
@@ -362,7 +362,7 @@ interface ApiResponse<T> {
       }
     },
   
-    async proxyRequest(payload: ProxyRequestPayload): Promise<any> {
+    async proxyRequest(payload: ProxyRequestPayload): Promise<unknown> {
         const response = await fetch(`${BACKEND_URL}/exam/api/proxy`, {
           method: 'POST',
           headers: {
