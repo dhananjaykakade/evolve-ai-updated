@@ -16,4 +16,9 @@
 - Seven Node entry points passed `node --check` and their static direct imports resolved in the current installation. The FastAPI entry point parsed with Python 3.11.0. Docker Engine was unavailable. Backend startup and integration remain unverified.
 - No live application services were started. No new automated tests or coverage were added in this documentation checkpoint.
 
+## 2026-11-29 · P0-003 task-branch CI
+
+- The CI workflow now runs on pushes to `chore/p0-*` through `chore/p3-*`, in addition to `main` pushes and pull requests. The existing frozen install, unit-test, and workspace build checks run for those branches.
+- Task branches are stacked on their prerequisites. The baseline branch and P0-002 branch are on `origin`. Confirm the first remote CI run before marking P0-003 complete.
+
 Resume from P0-003 for remote CI verification. Continue defensive configuration work under P0-004 independently of owner rotation. Use `PROJECT_CONTEXT.md` and the baseline audit before inspecting additional files.
