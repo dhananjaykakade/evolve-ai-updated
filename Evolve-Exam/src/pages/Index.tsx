@@ -1,4 +1,5 @@
 import React from 'react';
+import { useParams } from 'react-router-dom';
 import { useTest } from '@/contexts/TestContext';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -7,6 +8,10 @@ import { BookOpen, Code, AlertTriangle, Clock } from 'lucide-react';
 
 const Index = () => {
   const { startTest } = useTest();
+  const { testId } = useParams();
+  const startAssignedTest = (type: 'mcq' | 'coding') => {
+    if (testId) startTest(type, testId);
+  };
   
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4">
@@ -108,7 +113,8 @@ const Index = () => {
               <CardFooter>
                 <Button 
                   className="w-full bg-test-navy hover:bg-test-navy/90"
-                  onClick={() => startTest('mcq')}
+                  disabled={!testId}
+                  onClick={() => startAssignedTest('mcq')}
                 >
                   Start MCQ Test
                 </Button>
@@ -156,7 +162,8 @@ const Index = () => {
               <CardFooter>
                 <Button 
                   className="w-full bg-test-navy hover:bg-test-navy/90"
-                  onClick={() => startTest('coding')}
+                  disabled={!testId}
+                  onClick={() => startAssignedTest('coding')}
                 >
                   Start Coding Test
                 </Button>

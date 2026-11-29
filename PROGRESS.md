@@ -55,3 +55,4 @@ Use `PROJECT_CONTEXT.md` and the baseline audit before inspecting additional fil
 ## 2026-11-29 · Frontend typecheck fixes
 
 - P0-006.5 aligns the admin API client types with the existing create forms. The `Evolve-main` app typecheck passed. Outgoing payloads are preserved.
+- P0-006.6 makes the exam landing controls require an assigned test ID and observes query failures through the supported query error state. The `Evolve-Exam` app typecheck passed.

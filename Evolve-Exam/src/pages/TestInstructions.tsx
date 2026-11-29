@@ -50,14 +50,13 @@ const TestInstructions = () => {
     queryKey: ['test', testId],
     queryFn: () => getTestById(testId!, token!),
     enabled: !!testId && !!token,
-    onError: (err: any) => {
-      navigate('/error', { 
-        state: { 
-          message: err.message || "Failed to fetch test details" 
-        } 
-      });
-    }
   });
+
+  useEffect(() => {
+    if (error) {
+      navigate('/error', { state: { message: error.message || 'Failed to fetch test details' } });
+    }
+  }, [error, navigate]);
 
   const handleStartTest = async () => {
     if (!user || !testId) {
@@ -107,7 +106,7 @@ const TestInstructions = () => {
   }
 
   if (error || !testData) {
-    return null; // Will be handled by onError navigation
+    return null;
   }
 
   const test = testData.data;
