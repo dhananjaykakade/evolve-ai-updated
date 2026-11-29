@@ -64,3 +64,4 @@ Use `PROJECT_CONTEXT.md` and the baseline audit before inspecting additional fil
 ## 2026-11-29 · Frontend lint cleanup
 
 - P0-006.10 changed the command dialog and textarea props to equivalent type aliases. The targeted lint check passed all ten files. This batch started with 62 lint errors and 65 warnings across the five apps.
+- P0-006.11 loads the existing animation plugin through an ES import in all five Tailwind configs. Targeted lint and all five Vite builds passed locally.
