@@ -30,7 +30,7 @@ import {
 } from "@/components/ui/select";
 import axios from "axios";
 
-interface FeedbackData {
+export interface FeedbackData {
   feedback: feedback;
   
   marks: {
@@ -47,7 +47,7 @@ interface feedback {
   generalComments: string;
 }
 
-interface Submission {
+export interface FeedbackSubmission {
   _id: string;
   studentId: string;
   studentName: string;
@@ -55,8 +55,8 @@ interface Submission {
   content: string;
   submittedAt: string;
   status: string;
-  gradeStatus: string;
-  marks: marks;
+  gradeStatus?: string;
+  marks?: FeedbackData['marks'];
   feedback?:feedback;
   isAiFeedback?: boolean;
 }
@@ -64,17 +64,13 @@ interface Submission {
 interface FeedbackDialogProps {
   assignmentId: string;
   assignmentTitle: string;
-  submissions: Submission[];
+  submissions: FeedbackSubmission[];
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onFeedbackSubmit: (
     submissionId: string,
     feedback: FeedbackData
   ) => Promise<void>;
-}
-interface marks {
-  obtained: number;
-  total?: number;
 }
 export const FeedbackDialog: React.FC<FeedbackDialogProps> = ({
   assignmentId,
@@ -87,7 +83,7 @@ export const FeedbackDialog: React.FC<FeedbackDialogProps> = ({
   const [isEditing, setIsEditing] = useState(false);
   const [activeTab, setActiveTab] = useState(0);
   const [gradeStatus, setGradeStatus] = useState<string>("PENDING_REVIEW");
-  const [currentSubmission, setCurrentSubmission] = useState<Submission | null>(
+  const [currentSubmission, setCurrentSubmission] = useState<FeedbackSubmission | null>(
     null
   );
   const [strengths, setStrengths] = useState<string[]>([]);
@@ -205,7 +201,7 @@ export const FeedbackDialog: React.FC<FeedbackDialogProps> = ({
         },
         marks: {
           obtained: Marks,
-          total: currentSubmission.marks.total,
+          total: currentSubmission.marks?.total,
         },
         gradeStatus,
       };
@@ -461,7 +457,7 @@ export const FeedbackDialog: React.FC<FeedbackDialogProps> = ({
                       <Input
                         type="number"
                         value={Marks}
-                        max={currentSubmission.marks.total}
+                        max={currentSubmission.marks?.total}
                         onChange={(e) => setMarks(Number(e.target.value))}
                         placeholder="Enter marks"
                         min={0}

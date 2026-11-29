@@ -21,19 +21,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
-import { FeedbackDialog } from "./feedbackPage"; // Import the FeedbackDialog component
-
-interface Submission {
-  _id: string;
-  studentId: string;
-  studentName: string;
-  fileUrl: string;
-  content: string;
-  submittedAt: string;
-  status: string;
-  gradeStatus?: string; // Add missing properties
-  marks?: number;       // Add missing properties
-}
+import { FeedbackDialog, type FeedbackData, type FeedbackSubmission } from "./feedbackPage";
 
 interface AssignmentCardProps {
   id: string;
@@ -47,17 +35,11 @@ interface AssignmentCardProps {
   materialsUrl?: string;
   feedbackGenerated?: boolean;
   questions?: number;
-  submissions?: Submission[]; // Add submissions data
+  submissions?: FeedbackSubmission[];
   onDelete?: () => void;
   onEdit?: () => void;
   onPublishToggle?: () => void;
-  onFeedbackSubmit?: (submissionId: string, feedback: {
-    strengths: string[];
-    weaknesses: string[];
-    suggestions: string[];
-    generalComments: string;
-    marks: number;
-  }) => Promise<void>;
+  onFeedbackSubmit?: (submissionId: string, feedback: FeedbackData) => Promise<void>;
 }
 
 export const AssignmentCard = ({
