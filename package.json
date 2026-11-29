@@ -5,6 +5,9 @@
   "private": true,
   "main": "index.js",
   "packageManager": "pnpm@10.12.3",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "workspaces": [
     "backend-service/*"
   ],
@@ -31,6 +34,7 @@
     "dev:backend": "concurrently \"pnpm --filter auth-service dev\" \"pnpm --filter api-gateway dev\" \"pnpm --filter teacher-service dev\" \"pnpm --filter student-service dev\" \"pnpm --filter notification-service dev\"",
     "dev:clean": "node scripts/kill-ports.mjs && pnpm dev",
     "dev:frontend": "concurrently \"npm --prefix Evolve-Student run dev\" \"npm --prefix Evolve-main run dev\" \"npm --prefix Evolve-Teacher run dev\" \"npm --prefix Evolve-Exam run dev\"",
+    "build": "pnpm -r --no-bail run build",
     "test": "pnpm run test:unit && pnpm run test:integration && pnpm run test:component",
     "test:unit": "pnpm --filter auth-service test",
     "test:integration": "pnpm --filter auth-service test:integration",

@@ -5,7 +5,7 @@ The root workspace uses pnpm 10.12.3. Baseline checks used Node.js 22.12.0 on Wi
 | Location | Responsibility and visible contracts | Workspace |
 | --- | --- | --- |
 | `Evolve-main`, `Evolve-Student`, `Evolve-Teacher`, `Evolve-Exam` | Main, student, teacher, and exam frontends | Yes |
-| `Evolve-Test` | Separate Vite test frontend | Outside |
+| `Evolve-Test` | Vite test frontend | Yes |
 | `backend-service/api-gateway` | Express proxy for auth, teacher, student, and notification. `index.improved.js` is the active package entry point. Default port 9000 | Yes |
 | `backend-service/auth-service` | Account and role routes under `/admin`, `/teacher`, `/students` and `/v2/*`. JWT handling and Prisma/PostgreSQL. Default port 9001 | Yes |
 | `backend-service/student-service` | `/submissions`, `/tests`, and AI routes. MongoDB and Prisma references. Default port 9002 | Yes |
@@ -22,5 +22,5 @@ Configuration names observed in source and local configuration include `PORT`, `
 
 - Install workspace dependencies with `pnpm install --frozen-lockfile`.
 - Use `pnpm --filter <service> dev` for an individual configured service, or run `pnpm dev` within the chosen frontend. Review local environment files before starting any service. Root `pnpm dev` runs a port cleanup first and only starts a subset of apps and services.
-- Run `pnpm -r --no-bail run build` for the four workspace frontend build scripts and `pnpm test` for the current auth unit suite.
+- Run `pnpm build` for the five workspace frontend build scripts and `pnpm test` for the auth and component suites.
 - See [the baseline audit](docs/modernization/BASELINE_AUDIT.md) for verification limits and [progress](PROGRESS.md) for exact results.

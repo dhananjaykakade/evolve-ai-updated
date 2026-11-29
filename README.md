@@ -153,9 +153,9 @@ evolve-ai/
 ## Installation Guide
 
 ### Prerequisites
-- Node.js (v18+)
+- Node.js 22.12.0 or newer (CI validates Node.js 22)
 - Docker and Docker Compose
-- pnpm package manager
+- pnpm 10.12.3, pinned in `package.json`
 - Git
 
 ### Deployment Steps

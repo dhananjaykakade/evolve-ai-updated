@@ -39,5 +39,6 @@
 ## 2026-11-29 · Isolation, workspace, and browser batch
 
 - P0-005.1 documents the exam isolation gaps and release criteria in `DECISIONS.md`. Production startup stops before Docker initialization. Independent review and runtime isolation validation are still required under P0-005.
+- P0-006.1 adds `Evolve-Test` to the pinned pnpm workspace using matching locked dependencies. The frozen offline install passed and `pnpm build` built all five frontends locally. CI uses the same root build command. Standalone lockfiles remain available for their separate consumers. Shared lint and TypeScript configuration remain open.
 
 Use `PROJECT_CONTEXT.md` and the baseline audit before inspecting additional files. P0-004 remains open for operator verification.

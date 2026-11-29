@@ -9,6 +9,7 @@ packages:
   - Evolve-Teacher
   - Evolve-Exam
   - Evolve-main
+  - Evolve-Test
 
 ignoredBuiltDependencies:
   - bcrypt
