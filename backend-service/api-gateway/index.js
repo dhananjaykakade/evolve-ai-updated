@@ -11,7 +11,7 @@ import rateLimit from "express-rate-limit";
 dotenv.config();
 
 const NODE_ENV = process.env.NODE_ENV || "development";
-const PORT = process.env.PORT || 9001;
+const PORT = process.env.PORT || 9000;
 
 const app = express();
 

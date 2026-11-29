@@ -11,7 +11,7 @@ import { SERVICE_REGISTRY } from "../../shared/service-registry.js";
 dotenv.config();
 
 const NODE_ENV = process.env.NODE_ENV || "development";
-const PORT = process.env.PORT || 9001;
+const PORT = process.env.PORT || 9000;
 const SERVICE_NAME = "api-gateway";
 
 const app = express();
@@ -130,16 +130,17 @@ const serviceRoutes = {
     pathRewrite: { "^/notification": "" },
     priority: 3,
   },
-  grading: {
-    ...SERVICE_REGISTRY.GRADING,
-    pathRewrite: { "^/grading": "" },
-    priority: 2,
-  },
-  exam: {
-    ...SERVICE_REGISTRY.EXAM,
-    pathRewrite: { "^/exam": "" },
-    priority: 2,
-  },
+  // grading and exam services are in test phase - commented out
+  // grading: {
+  //   ...SERVICE_REGISTRY.GRADING,
+  //   pathRewrite: { "^/grading": "" },
+  //   priority: 2,
+  // },
+  // exam: {
+  //   ...SERVICE_REGISTRY.EXAM,
+  //   pathRewrite: { "^/exam": "" },
+  //   priority: 2,
+  // },
 };
 
 // Create proxy middleware for each service

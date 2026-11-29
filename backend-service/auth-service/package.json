@@ -5,12 +5,12 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
+    "test": "node --test \"test/*.test.js\"",
     "dev": "nodemon index.js",
     "seed": "node prisma/seed.js",
     "migrate": "prisma migrate deploy && prisma generate",
     "start": "node index.js",
     "prisma": "prisma"
-
   },
   "prisma": {
     "seed": "node prisma/seed.js"
@@ -22,7 +22,6 @@
     "@prisma/client": "^6.5.0",
     "auth-service": "file:",
     "axios": "^1.8.4",
-    "bcrypt": "^5.1.1",
     "bcryptjs": "^3.0.2",
     "bullmq": "^5.44.4",
     "chalk": "^5.4.1",
@@ -39,6 +38,7 @@
     "winston-daily-rotate-file": "^5.0.0"
   },
   "devDependencies": {
+    "node-gyp": "^11.5.0",
     "prisma": "^6.5.0"
   }
 }

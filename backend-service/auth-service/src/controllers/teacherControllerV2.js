@@ -1,11 +1,9 @@
-import bcrypt from 'bcrypt';
+import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import { PrismaClient } from '@prisma/client';
+import prisma from '../utils/prisma.js';
 import ResponseHandlerV2 from '../utils/ResponseHandlerV2.js';
 import { CacheService } from '../middleware/cacheMiddleware.js';
 import { logger } from '../utils/logger.js';
-
-const prisma = new PrismaClient();
 
 /**
  * Teacher Controller V2 - Optimized with caching and improved error handling

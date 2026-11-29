@@ -1,9 +1,9 @@
 import express from 'express';
-import AdminControllerV2 from '../controllers/adminControllerV2.js';
-import { authenticateAdmin } from '../middlewares/auth.js';
-import { strictRateLimit, ipRateLimit, userRateLimit } from '../middleware/rateLimitMiddleware.js';
-import { validate, adminSchemas, commonSchemas } from '../middleware/validationMiddleware.js';
-import { cacheMiddleware } from '../middleware/cacheMiddleware.js';
+import AdminControllerV2 from '../../controllers/adminControllerV2.js';
+import { authenticateAdmin } from '../../middlewares/auth.js';
+import { strictRateLimit, ipRateLimit, userRateLimit } from '../../middleware/rateLimitMiddleware.js';
+import { validate, adminSchemas, commonSchemas } from '../../middleware/validationMiddleware.js';
+import { cacheMiddleware } from '../../middleware/cacheMiddleware.js';
 
 const router = express.Router();
 
