@@ -51,3 +51,7 @@ Use `PROJECT_CONTEXT.md` and the baseline audit before inspecting additional fil
 - P0-006.3 adds ESLint to the shared settings and exposes `pnpm lint`. The same 63 errors and 65 warnings were reported across the five frontends before and after synchronizing. CI checks for config drift. Full lint remains a separate command while those diagnostics are resolved.
 - P0-006.4 adds EditorConfig and pinned Prettier. `pnpm format` and `pnpm format:check` apply to the shared tooling files. The local format and drift checks passed, and CI runs both checks. Formatting existing application source, resolving type and lint diagnostics, and evaluating hooks remain open.
 - GitHub Actions passed on all three tooling commits, `dad46b5`, `076d752`, and `e366f16`. The formatting branch passed the frozen install, tooling checks, auth coverage, five frontend builds, and Chromium tests. [GitHub Actions run](https://github.com/dhananjaykakade/evolve-ai-updated/actions/runs/46247979487)
+
+## 2026-11-29 · Frontend typecheck fixes
+
+- P0-006.5 aligns the admin API client types with the existing create forms. The `Evolve-main` app typecheck passed. Outgoing payloads are preserved.

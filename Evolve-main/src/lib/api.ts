@@ -64,6 +64,7 @@ export const addTeacher = async (teacher: {
   email: string;
   password: string;
   adminId: string;
+  isActive?: boolean;
 }) => {
   const response = await fetch(`${API_URL}/auth/admin/teachers`, {
     method: 'POST',
@@ -132,8 +133,9 @@ export const addStudent = async (student: {
   name: string;
   email: string;
   adminId: string;
-  course: string;
+  course?: string;
   password: string;
+  isActive?: boolean;
 }) => {
   const response = await fetch(`${API_URL}/auth/admin/students`, {
     method: 'POST',
