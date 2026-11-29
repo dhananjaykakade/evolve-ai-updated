@@ -67,27 +67,23 @@ const TestInstructions = () => {
     setIsStartingTest(true);
     try {
       // Call the startTestForStudent API
-      const response = await axios.post(`http://localhost:9001/student/tests/${testId}/start`, {
+      await axios.post(`http://localhost:9001/student/tests/${testId}/start`, {
         studentId: user.id
       });
-      if(response.status === 409) {
-
-      }
-
-      console.log(response);
       // If successful, continue with starting the test
       const type = testType?.toLowerCase() as 'mcq' | 'coding';
       startTest(type, testId);
       navigate(`/test/${type}/${testId}`);
       
       toast.success("Test started successfully!");
-    } catch (error: any) {
+    } catch (error) {
       // Handle errors from the API
-      const errorMessage = error.response?.data?.message || "Failed to start the test";
+      const response = axios.isAxiosError<{ message?: string }>(error) ? error.response : undefined;
+      const errorMessage = response?.data?.message || "Failed to start the test";
       toast.error(errorMessage);
       
       // If there's a conflict (test already started), navigate to the test
-      if (error.response?.status === 409) {
+      if (response?.status === 409) {
         const type = testType?.toLowerCase() as 'mcq' | 'coding';
         navigate(`/test/${type}/${testId}`);
       }

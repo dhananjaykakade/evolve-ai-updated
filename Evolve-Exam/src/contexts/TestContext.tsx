@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { toast } from 'sonner';
 import axios from 'axios'; 
 import { connectWebSocket, sendLog, disconnectWebSocket } from '@/util/websocket';
+import type { APIResponse } from '@/types/test';
 
 // Types (same as before)
 export type TestType = 'mcq' | 'coding';
@@ -42,6 +43,17 @@ export interface CodingQuestion {
   language: string;
 }
 
+type ExamDetails = { _id: string } & (
+  | { type: 'CODING'; questions: (Omit<CodingQuestion, 'id' | 'difficulty'> & { difficulty: string })[] }
+  | {
+      type: 'MCQ';
+      questions: (Omit<MCQQuestion, 'id' | 'options'> & {
+        _id: string;
+        options: { id: string; text?: string; option?: string }[];
+      })[];
+    }
+);
+
 type QuestionStatus = 'unanswered' | 'answered' | 'skipped' | 'reviewed';
 
 interface MCQAnswer {
@@ -58,7 +70,7 @@ interface CodingAnswer {
 
 interface TestContextType {
   testType: TestType | null;
-  testDetails: any | null;
+  testDetails: ExamDetails | null;
   isLoading: boolean;
   error: string | null;
   startTest: (type: TestType, testId: string) => void;
@@ -98,7 +110,7 @@ export const TestProvider = ({ children }: { children: ReactNode }) => {
   const location = useLocation();
   const [user, setUser] = useState<User | null>(null);
   const [testType, setTestType] = useState<TestType | null>(null);
-  const [testDetails, setTestDetails] = useState<any | null>(null);
+  const [testDetails, setTestDetails] = useState<ExamDetails | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -158,7 +170,7 @@ export const TestProvider = ({ children }: { children: ReactNode }) => {
     setError(null);
     
     try {
-      const response = await axios.get(`http://localhost:9001/student/tests/${testId}`);
+      const response = await axios.get<APIResponse<ExamDetails>>(`http://localhost:9001/student/tests/${testId}`);
       
       if (response.data.success) {
         console.log(response.data.data);
@@ -167,7 +179,7 @@ export const TestProvider = ({ children }: { children: ReactNode }) => {
         // Process questions based on test type
         if (response.data.data.type === 'CODING') {
           // Handle coding questions
-          const processedCodingQuestions = response.data.data.questions.map((q: any) => ({
+          const processedCodingQuestions = response.data.data.questions.map(q => ({
             ...q,
             id: q._id,
             difficulty: q.difficulty.toLowerCase() as DifficultyLevel
@@ -175,7 +187,7 @@ export const TestProvider = ({ children }: { children: ReactNode }) => {
           
           setCodingQuestions(processedCodingQuestions);
           setCodingAnswers(
-            processedCodingQuestions.map((q: any) => ({
+            processedCodingQuestions.map(q => ({
               questionId: q._id,
               code: q.starterCode,
               status: 'unanswered'
@@ -184,10 +196,10 @@ export const TestProvider = ({ children }: { children: ReactNode }) => {
         } else if (response.data.data.type === 'MCQ') {
           
           // Handle MCQ questions
-          const processedMCQQuestions = response.data.data.questions.map((q: any) => ({
+          const processedMCQQuestions = response.data.data.questions.map(q => ({
             id: q._id,
             questionText: q.questionText,
-            options: q.options.map((opt: any, index: number) => ({
+            options: q.options.map(opt => ({
               id: opt.id, // Unique ID for each option
               text: opt.text || opt.option
             })),

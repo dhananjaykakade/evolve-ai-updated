@@ -18,6 +18,7 @@
   - [x] **P0-006.9** Fix teacher student-list and modal contracts. Use typed student rows and honor caller-provided question triggers. Pass `pnpm typecheck` for all five frontends and enable it in CI.
   - [x] **P0-006.10** Use prop aliases for shared frontend controls. Remove the ten empty-interface lint errors across the five apps while keeping the same prop contracts.
   - [x] **P0-006.11** Align Tailwind plugin imports. Remove all five CommonJS import diagnostics and verify all frontend builds.
+  - [x] **P0-006.12** Type the exam data and monitoring events. Replace untyped question and response handling and pass exam lint and typechecking.
 - [ ] **P0-007** (P0) Establish test and coverage infrastructure. Status is in progress. Dependencies are P0-003, P0-006. Verify unit, integration, component, and browser commands, isolated fixtures, deterministic mocks, and all four coverage metrics covering eligible source.
   - [x] **P0-007.1** Auth HTTP integration tests. Depends on P0-003. Verify allowed and denied requests with the actual middleware on a loopback fixture and run the suite from the root test command.
   - [x] **P0-007.2** Frontend component tests. Depends on P0-003. Verify native button and link semantics using the actual shared component and run the suite from the root test command.

@@ -1,5 +1,13 @@
 let socket: WebSocket | null = null;
-let pendingLogs: any[] = [];
+interface ExamLog {
+  studentId: string;
+  studentName: string;
+  testId: string;
+  message: string;
+  timestamp: string;
+}
+
+let pendingLogs: ExamLog[] = [];
 
 export const connectWebSocket = (studentId: string, studentName: string, testId: string) => {
   socket = new WebSocket(`ws://localhost:8003`);
@@ -23,7 +31,7 @@ export const connectWebSocket = (studentId: string, studentName: string, testId:
 };
 
 export const sendLog = (message: string, studentId: string, studentName: string, testId: string) => {
-  const logData = {
+  const logData: ExamLog = {
     studentId,
     studentName,
     testId,

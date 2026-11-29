@@ -65,3 +65,4 @@ Use `PROJECT_CONTEXT.md` and the baseline audit before inspecting additional fil
 
 - P0-006.10 changed the command dialog and textarea props to equivalent type aliases. The targeted lint check passed all ten files. This batch started with 62 lint errors and 65 warnings across the five apps.
 - P0-006.11 loads the existing animation plugin through an ES import in all five Tailwind configs. Targeted lint and all five Vite builds passed locally.
+- P0-006.12 types exam question responses, start-test errors, and queued WebSocket logs. The `Evolve-Exam` lint and typecheck commands passed. Twelve existing lint warnings remain in that app.
