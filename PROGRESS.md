@@ -44,3 +44,7 @@
 - GitHub Actions passed on `768607a`, `fb3b689`, and `7962b74`. The browser branch passed the install, test and coverage commands, all five frontend builds, and the three Chromium cases. [GitHub Actions run](https://github.com/dhananjaykakade/evolve-ai-updated/actions/runs/46247121106)
 
 Use `PROJECT_CONTEXT.md` and the baseline audit before inspecting additional files. P0-004 remains open for operator verification.
+
+## 2026-11-29 · Shared workspace tooling
+
+- P0-006.2 uses shared TypeScript settings under `config/frontend` and checks app-local copies with `pnpm tooling:check`. This preserves the five standalone build contexts and the student app's cross-package includes. `pnpm typecheck` reports the same 16 existing frontend diagnostics before and after generation. Typechecking remains separate from the passing CI gates until those errors are addressed.

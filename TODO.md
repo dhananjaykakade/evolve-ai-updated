@@ -8,6 +8,7 @@
   - [x] **P0-005.1** Document isolation gaps and reject exam service startup in production. Depends on P0-001. Verify startup stops before Docker and record the release criteria.
 - [ ] **P0-006** (P0) Standardize workspace tooling. Status is in progress. Dependencies are P0-002. Pin supported runtimes, reconcile lockfiles and scripts, establish shared TypeScript/ESLint/Prettier/EditorConfig, and evaluate hooks and orchestration against measured need.
   - [x] **P0-006.1** Standardize the frontend build entry point. Depends on P0-002. Add `Evolve-Test` to the frozen pnpm workspace, document the supported Node and pnpm setup, and verify that `pnpm build` runs all five frontends locally and in CI.
+  - [x] **P0-006.2** Share frontend TypeScript settings. Depends on P0-006.1. Generate portable app configs from shared settings, check for drift in CI, and verify that existing type diagnostics are unchanged.
 - [ ] **P0-007** (P0) Establish test and coverage infrastructure. Status is in progress. Dependencies are P0-003, P0-006. Verify unit, integration, component, and browser commands, isolated fixtures, deterministic mocks, and all four coverage metrics covering eligible source.
   - [x] **P0-007.1** Auth HTTP integration tests. Depends on P0-003. Verify allowed and denied requests with the actual middleware on a loopback fixture and run the suite from the root test command.
   - [x] **P0-007.2** Frontend component tests. Depends on P0-003. Verify native button and link semantics using the actual shared component and run the suite from the root test command.
