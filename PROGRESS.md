@@ -29,4 +29,8 @@
 - `pnpm test` passed seven tests. Setup syntax checks passed. Launching the auth entry point with an empty configuration stopped at validation before it connected to any service. The owner still needs to rotate the exposed MongoDB credential and verify consumers with the replacement value.
 - GitHub Actions passed the frozen install, unit tests, and four workspace builds on `4a13bb4`. [GitHub Actions run](https://github.com/dhananjaykakade/evolve-ai-updated/actions/runs/46245270423)
 
+## 2026-11-29 · Testing batch
+
+- P0-007.1 adds four auth HTTP integration tests to `pnpm test`. The fixture binds to loopback and uses a signing key generated for the test. The current expired-token response uses the generic 401 message. The suite records the existing contract and requires no databases or external calls.
+
 Resume with P0-005 on its own branch while P0-004 awaits operator verification. Use `PROJECT_CONTEXT.md` and the baseline audit before inspecting additional files.
